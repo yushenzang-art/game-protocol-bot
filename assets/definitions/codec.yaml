@@ -1,0 +1,33 @@
+# 加解密定义
+# mode: none | aes_ecb | aes_cbc | aes_ctr | des | xxtea | xor | custom
+# scope: frame | payload | header_only
+# 方向可以不同：c2s 与 s2c 各一份
+
+codec:
+  mode: none
+  scope: payload
+  aes:
+    key: ""              # 十六进制；留空表示运行时从 key_source 取
+    iv: ""
+    padding: pkcs7
+  xxtea:
+    key: ""
+    rounds: 6
+  xor:
+    key: ""
+
+# 密钥来源
+key_source:
+  kind: handshake        # handshake | hardcoded | derived_from_field
+  field_offset: 0x20     # handshake 包里的密钥偏移
+  field_size: 16
+  derive: null           # 例: md5(seed + client_ver)
+
+# 签名参数（有就填，没有就删）
+signature:
+  enabled: false
+  param_name: sign
+  algo: md5              # md5 | hmac_sha256 | xxtea | custom
+  input_order: "url+sorted_params+timestamp+secret"
+  secret_source: hardcoded
+  secret: ""

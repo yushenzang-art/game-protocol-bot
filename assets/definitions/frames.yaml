@@ -1,0 +1,39 @@
+# 帧结构定义 —— 切帧/组帧的唯一依据
+# 改协议只改这里，不改代码。
+#
+# offset: 相对帧起始的字节偏移
+# size:   字节数
+# endian: le(小端) | be(大端)
+# type:   u8 | u16 | u32 | i16 | i32 | bytes | ascii
+
+frame:
+  magic:
+    offset: 0
+    size: 2
+    value: "5a4d"          # 十六进制字符串；无魔数就删掉这段
+  length:
+    offset: 2
+    size: 2
+    endian: le
+    includes_header: true   # 长度值是否包含帧头自身
+  cmd:
+    offset: 4
+    size: 2
+    endian: le
+  seq:
+    offset: 6
+    size: 2
+    endian: le
+    enabled: false          # 协议无序号就置 false
+  payload:
+    offset: 8
+  checksum:
+    enabled: false
+    offset: null
+    size: 2
+    algo: sum16             # sum16 | crc16 | crc32 | xor
+
+# 组帧时的默认参数
+build:
+  default_endian: le
+  max_frame_size: 65535

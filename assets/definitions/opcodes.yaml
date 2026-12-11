@@ -1,0 +1,40 @@
+# 消息号语义表
+# dir: c2s(客户端发) | s2c(服务端发) | both
+# 字段含义不确定的先标 dir 和 desc，M3 阶段再补。
+# 每条都要有一段真实样本，样本放在 fixtures/actions/<name>.json
+
+0x1001:
+  name: login_req
+  dir: c2s
+  desc: 登录请求（账号票据）
+0x1002:
+  name: login_rsp
+  dir: s2c
+  desc: 登录响应，携带会话密钥与角色数据
+0x1003:
+  name: heartbeat_req
+  dir: c2s
+  desc: 心跳，间隔约 20s
+0x1004:
+  name: heartbeat_rsp
+  dir: s2c
+  desc: 心跳回包，带服务器时间
+0x2001:
+  name: move_req
+  dir: c2s
+  desc: 移动请求，载荷为坐标
+0x2002:
+  name: move_rsp
+  dir: s2c
+0x3001:
+  name: state_sync
+  dir: s2c
+  desc: 全量状态同步，字段见 fields.yaml
+0x3002:
+  name: entity_update
+  dir: s2c
+  desc: 同屏实体增删改
+0x9001:
+  name: error
+  dir: s2c
+  desc: 错误码，0=成功
